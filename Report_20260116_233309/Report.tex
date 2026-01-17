@@ -1,0 +1,176 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={DEP report},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{DEP report}
+\author{}
+\date{\vspace{-2.5em}16 January, 2026}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+This report presents an overview of the DEP analysis.
+
+\subsection{Summary}\label{summary}
+
+Original file contains \emph{2941} proteins groups, of which \emph{1899}
+proteins were reproducibly quantified.
+
+In total \emph{12} samples were detected.
+
+{Ubi4\_1, Ubi4\_2, Ubi4\_3, Ubi6\_1, Ubi6\_2, Ubi6\_3, Ctrl\_1, Ctrl\_2,
+Ctrl\_3, Ubi1\_1, Ubi1\_2, Ubi1\_3}
+
+\paragraph{227 proteins differ significantly between
+samples.}\label{proteins-differ-significantly-between-samples.}
+
+Parameters used:
+
+\begin{itemize}
+\tightlist
+\item
+  tested contrasts = {Ubi1\_vs\_Ctrl, Ubi4\_vs\_Ctrl, Ubi6\_vs\_Ctrl}\\
+\item
+  adjusted p \textless= {0.05}\\
+\item
+  \textbar logFC\textbar{} \textgreater= {1}
+\end{itemize}
+
+\pagebreak
+
+\subsection{Protein numbers}\label{protein-numbers}
+
+Protein identifications per sample.
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/numbers-1.pdf}}
+
+Proteins coverage in all samples.
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/coverage-1.pdf}}
+
+\pagebreak
+
+\subsection{Normalization}\label{normalization}
+
+The data was normalized using `vsn'.
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/norm-1.pdf}}
+
+\pagebreak
+
+\subsection{Missing values}\label{missing-values}
+
+To asses the type of missing data (random or not), a heatmap of missing
+values is plotted. If data is randomly missing, use the ``knn'' option
+for imputation. If the missing data is biased to certain samples
+(e.g.~controls) which are expected to be depleted of certain proteins,
+use the ``QRILC'', ``MinProb'' or ``man'' options for imputation.
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/missval-1.pdf}}
+
+\pagebreak
+
+Quantitative information of proteins with and without missing values.
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/missval2-1.pdf}}
+
+\pagebreak
+
+Intensity distributions before and after imputation.
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/imputation-1.pdf}}
+
+\pagebreak
+
+\subsection{Output plots of the data}\label{output-plots-of-the-data}
+
+\subsubsection{PCA plot}\label{pca-plot}
+
+\begin{verbatim}
+## Warning: Use of `pca_df[[indicate[1]]]` is discouraged.
+## i Use `.data[[indicate[1]]]` instead.
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Use of `pca_df[[indicate[2]]]` is discouraged.
+## i Use `.data[[indicate[2]]]` instead.
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/unnamed-chunk-4-1.pdf}}
+
+\subsubsection{Correlation matrix}\label{correlation-matrix}
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/unnamed-chunk-5-1.pdf}}
+
+\subsubsection{Heatmaps}\label{heatmaps}
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/heatmap_1-1.pdf}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{/Users/ryannathaniel/Documents/RH_lab/Report_20260116_233309/Report_files/figure-latex/heatmap_2-1.pdf}}
+
+\end{document}
